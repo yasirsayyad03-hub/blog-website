@@ -1,0 +1,1 @@
+</main><footer class="site-footer"><div class="container footer-inner"><span>© <?= date('Y') ?> BlogSpace</span><span>Ideas worth sharing.</span></div></footer><script src="<?= BASE_URL ?>/assets/app.js"></script></body></html>

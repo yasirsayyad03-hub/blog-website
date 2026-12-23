@@ -1,0 +1,27 @@
+<?php
+// Update these values to match your Laragon MySQL configuration.
+define('DB_HOST', '127.0.0.1');
+define('DB_NAME', 'blog_website');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+define('BASE_URL', '/blog'); // Change if your folder name differs.
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+try {
+    $pdo = new PDO(
+        'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4',
+        DB_USER,
+        DB_PASS,
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]
+    );
+} catch (PDOException $e) {
+    http_response_code(500);
+    exit('Database connection failed. Check config.php and import database.sql.');
+}

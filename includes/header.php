@@ -1,0 +1,6 @@
+<?php $pageTitle = $pageTitle ?? 'BlogSpace'; $flash = get_flash(); ?>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= e($pageTitle) ?> | BlogSpace</title><link rel="stylesheet" href="<?= BASE_URL ?>/assets/style.css"></head><body>
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="<?= BASE_URL ?>/index.php"><span class="brand-mark">B</span> BlogSpace</a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav-links"><a href="<?= BASE_URL ?>/index.php">Explore</a><?php if (is_logged_in()): ?><a href="<?= BASE_URL ?>/dashboard.php">Dashboard</a><?php if (is_admin()): ?><a href="<?= BASE_URL ?>/admin/index.php">Admin</a><?php endif; ?><span class="nav-user">Hi, <?= e(current_user()['name']) ?></span><a class="btn btn-small btn-outline" href="<?= BASE_URL ?>/logout.php">Log out</a><?php else: ?><a href="<?= BASE_URL ?>/login.php">Log in</a><a class="btn btn-small" href="<?= BASE_URL ?>/register.php">Get started</a><?php endif; ?></nav></div></header>
+<main class="container main-content">
+<?php if ($flash): ?><div class="alert alert-<?= e($flash['type']) ?>"><?= e($flash['message']) ?></div><?php endif; ?>
